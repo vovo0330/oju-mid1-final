@@ -8,3 +8,15 @@
 - 공부 완료·복습 횟수·최근 본 카드·퀴즈 기록은 브라우저 localStorage에 저장되며, 「기록 복사/불러오기」로 백업·복원할 수 있습니다.
 
 파일 하나로 동작합니다(`index.html`). 외부 라이브러리·폰트·이미지 의존 없음.
+
+## 배포 메모
+
+- 공개 주소: https://vovo0330.github.io/oju-mid1-final/
+- GitHub Pages는 이 저장소의 **`gh-pages` 브랜치(/(root))** 에서 배포됩니다. `main`에도 같은 파일이 있으니, 내용을 고칠 때는 두 브랜치에 모두 반영하세요.
+  ```
+  git add -A && git commit -m "수정 내용"
+  git push origin main
+  git push origin main:gh-pages
+  ```
+- 빌드 원본은 `handoffs/📱-오주중1-기말고사-클릭형-웹앱-제작/build/`(build.py, app.js, app.css, cards_*.py, fill_spec.py, quiz_data.py)이고, `python3 build.py`가 `downloads/오주중1-기말고사-공부앱.html`을 만듭니다. 이 파일을 `index.html`로 복사해 배포합니다.
+- 다른 호스팅(inplain.app 등)은 HTML을 샌드박스 iframe으로 띄워 localStorage가 막히므로, 기록 저장이 필요하면 이 Pages 주소를 사용하세요.
